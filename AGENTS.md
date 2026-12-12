@@ -21,7 +21,7 @@ Run the checked-in Gradle Wrapper from the repository root. Android tasks belong
 - Run `./gradlew :app:connectedDebugAndroidTest` on an emulator for UI, lifecycle, permission, FileProvider, or playback changes.
 - Find the debug APK at `app/build/outputs/apk/debug/app-debug.apk`. Release builds enable code and resource shrinking and produce an unsigned APK; check release lint and assembly as well as debug builds.
 
-The CI definition is `.github/workflows/android.yml`. It checks pushes and pull requests and builds debug-signed app and instrumentation-test APKs; it does not execute emulator tests, sign release APKs, or publish releases.
+The CI definition is `.github/workflows/android.yml`. It checks branch pushes and pull requests and builds debug-signed app and instrumentation-test APKs; it does not execute emulator tests. `.github/workflows/release.yml` reuses these checks for stable version tags, then signs and publishes in a separate `release` environment job after maintainer approval. Signing secrets must never reach Gradle, PR checks or project code. See `CONTRIBUTING.md` for release setup and recovery.
 
 ## Testing instructions
 

@@ -33,4 +33,12 @@ Keep signing keys, APKs, build outputs, personal recordings, device reports and 
 
 ## Releases
 
-Use semantic versions for public MazLens releases, starting at `0.1.1`. Increase Android's `versionCode` for every distributed update, even if the visible version numbering changes. Never commit signing credentials. GitHub CI builds and checks source; it does not publish or sign a release.
+Use stable semantic versions for public MazLens releases. Increase Android's `versionCode` for every distributed update, even if the visible version numbering changes. Never commit signing credentials.
+
+1. Update `versionName`, `versionCode` and the README version. Write the public release body in `.github/release-notes/<version>.md`; distinguish software validation from hardware results.
+2. Push the changes to `main`, wait for Android CI, then push a `v<version>` tag at that commit. The Release workflow checks that the tag belongs to `main`, validates APK metadata and runs the same checks as CI.
+3. Review the tagged commit and successful build, then approve the `release` environment deployment in GitHub Actions. A fresh job signs the unsigned artifact without checking out or running project code, verifies the existing signing certificate and increasing version code, and publishes the APK and checksum after checking uploaded assets.
+
+Repository administrators must configure the `release` environment with an owner reviewer, admin bypass disabled and deployment restricted to `v*` tags. Self-approval is allowed for a solo maintainer. Store the existing PKCS12 key as `ANDROID_KEYSTORE_BASE64` and its password as `ANDROID_KEYSTORE_PASSWORD` in that environment, not repository-wide secrets. Base64 is transport encoding, not encryption. Keep an independently recoverable key/password backup outside GitHub. Restrict version-tag creation and changes to administrators; pin Actions to reviewed commit hashes.
+
+To retry a failed run, use **Run workflow** on the existing version tag. Published releases and assets are never overwritten. If a failed upload leaves an incomplete draft, inspect and remove that draft explicitly before retrying; do not move a released tag or generate a replacement signing key.
