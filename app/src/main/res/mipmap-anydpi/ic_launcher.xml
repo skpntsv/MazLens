@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@color/mazlens_night" />
+  <foreground android:drawable="@drawable/ic_mazlens" />
+  <monochrome android:drawable="@drawable/ic_mazlens" />
+</adaptive-icon>

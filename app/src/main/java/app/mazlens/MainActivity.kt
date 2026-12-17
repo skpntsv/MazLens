@@ -38,6 +38,7 @@ class MainActivity : ComponentActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(applicationInfo.theme)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
             SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
