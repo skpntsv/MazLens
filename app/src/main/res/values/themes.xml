@@ -1,0 +1,8 @@
+<resources>
+  <style name="MazLensLaunch" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@drawable/launch_background</item>
+    <item name="android:statusBarColor">@color/mazlens_night</item>
+    <item name="android:navigationBarColor">@color/mazlens_night</item>
+    <item name="android:windowLightStatusBar">false</item>
+  </style>
+</resources>

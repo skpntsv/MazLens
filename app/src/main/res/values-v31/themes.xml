@@ -1,0 +1,12 @@
+<resources>
+  <integer name="sunrise_duration_ms">640</integer>
+
+  <style name="MazLensSplash" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowSplashScreenBackground">@color/mazlens_night</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_sunrise</item>
+  </style>
+
+  <style name="MazLensLaunch" parent="MazLensSplash">
+    <item name="android:windowSplashScreenAnimationDuration">@integer/sunrise_duration_ms</item>
+  </style>
+</resources>
